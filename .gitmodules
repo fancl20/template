@@ -1,0 +1,3 @@
+[submodule "docs/external/styleguide"]
+	path = docs/external/styleguide
+	url = https://github.com/google/styleguide
