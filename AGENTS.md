@@ -7,3 +7,6 @@ self-hosted engineering documents under `docs/`:
     document under `docs/intent/` for domain models and reasoning axioms.
 *   Read and follow the [governance specification](docs/specs/governance.md) and
     every other specification under `docs/specs/` for normative contracts.
+
+To review a transition, or to answer a review, follow
+[review/README.md](review/README.md).

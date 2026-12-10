@@ -1,6 +1,7 @@
 # Enforce continuous governance through grounded cold-start four-test review
 
-*   Status: accepted
+*   Status: superseded by
+    [ADR-0002](0002-enforce-continuous-governance-through-independent-review-held-to-a-contract.md)
 *   Date: 2026-11-23
 *   Intents: [governance](../intent/governance.md),
     [engineering](../intent/engineering.md)

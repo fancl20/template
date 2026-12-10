@@ -409,40 +409,46 @@ governance update changes this schema.
 
 ## Continuous review and convergence
 
-*   **Cold-start isolation and blast-radius scope:** Before landing on mainline,
+This section declares what review establishes for every transition. A
+**mechanism** is Layer 3 text that is carried out — code, a script, a prompt, or
+a procedure — whether a mechanical executor runs it as written or a
+discretionary agent acts on what it reads. Where a discretionary agent carries a
+mechanism out, an edit that adds, removes, or rewords what it directs changes
+how it behaves and is not a comment or typo fix. A **pass** is one review of a
+transition.
+
+*   **Independent review and blast-radius scope:** Before landing on mainline,
     every transition (each commit proposed for mainline that modifies a path in
-    the outermost system) MUST undergo cold-start review: code review in an
-    independent context supplied solely with the repository working tree and
-    version-control diff/history on disk, without any authoring-session context,
-    summaries, or reasoning transcripts. The request that starts a pass
-    (including any re-run after edits) MUST name only the transition, where its
-    tree is, and this section, with any text that a replay places beside the
-    tree; it MAY limit the reviewer to reading, to working alone, and to that
-    tree and text; it MUST NOT say what to look for or to leave alone in the
-    tree, what an earlier pass reported, or what the principal has decided; and
-    the reviewer MUST report whatever it was given beyond the transition, its
-    tree, and this section, in its request or by any other route. Cold-start
-    review MUST derive its read set from the repository diff and the root
-    `AGENTS.md` of every system that contains a path in the diff, outermost
-    first, each as routed both before and after the transition when the
-    transition modifies it, rather than an author-curated file list, and inspect
-    the transition's blast radius — the added, modified, or removed artifacts,
-    together with direct callers, dependents, or paired specifications when a
-    component boundary or contract changes or a path is removed, and existing
-    `accepted` or `rejected` ADRs that cite a changed intent or specification in
-    `Intents:` or `Specs:` or share `Specs:` with a changed ADR — against the
-    routed `docs/intent/` and `Declaration` targets; it MAY otherwise omit
-    untouched subsystems, unrelated domain specifications and historical
-    records, and compliance-test harnesses unaffected by the transition, and
-    SHOULD state what it left unchecked, including any declared automated check
-    it did not run.
-*   **Four falsification tests:** Within the evaluated scope, cold-start review
-    MUST evaluate the transition and the tree it produces, not landed history,
-    across four criteria. **Enacted state** is governed living state, `accepted`
-    ADRs, derived entrypoints, and any Change record the transition creates as,
-    or moves to, `implemented`. When the transition changes Layer 1 or Layer 2,
-    the resulting tree is judged under the changed text, and the transition
-    itself under the lifecycle, commit, and review rules in force before it.
+    the outermost system) MUST undergo review that is independent of its
+    authoring: each pass MUST rest on the repository working tree and
+    version-control diff/history alone, with any text that a replay places
+    beside the tree, MUST NOT draw on authoring-session context, summaries, or
+    reasoning that the repository does not hold, and MUST take what it examines
+    from the transition and the tree rather than from the author. For a pass,
+    the repository is the transition, the tree it produces, and the commits it
+    descends from: whatever else a working copy retains is outside it. A pass
+    MUST inspect the transition's blast radius — the added, modified, or removed
+    artifacts, together with direct callers, dependents, or paired
+    specifications when a component boundary or contract changes or a path is
+    removed, and existing `accepted` or `rejected` ADRs that cite a changed
+    intent or specification in `Intents:` or `Specs:` or share `Specs:` with a
+    changed ADR — against the `docs/intent/` and `Declaration` targets that bind
+    them, and SHOULD state what it left unchecked, including any declared
+    automated check it did not run.
+*   **Four falsification tests:** Within the evaluated scope, review MUST
+    evaluate the transition and the tree it produces, not landed history, across
+    four criteria. **Enacted state** is governed living state, `accepted` ADRs,
+    derived entrypoints, and any Change record the transition creates as, or
+    moves to, `implemented`. When the transition changes Layer 1 or Layer 2, the
+    resulting tree is judged under the changed text, and the transition itself
+    under the lifecycle, commit, and review rules in force before it; a
+    transition that changes the review mechanism has the passes it undergoes
+    before landing started, conducted, and answered as that mechanism directed
+    before it. An axiom under `docs/intent/` whose words admit more than one
+    reading is read as the `accepted` ADRs that cite its intent in `Intents:`
+    state it, those the transition creates included. Such a reading applies in
+    the system of the ADR that states it and in every system nested there, and
+    in no other.
     1.  **Conformance (vertical fidelity):** The transition as a whole and every
         added or modified artifact MUST satisfy the applicable obligations in
         `docs/specs/` (and designated `Declaration` schemas) at their stated
@@ -459,111 +465,89 @@ governance update changes this schema.
         is a boundary question; each ADR the transition creates and each ADR
         with pre-transition `Status: proposed` that it modifies SHOULD rest its
         conclusions on stated grounds (each `Decision driver` either is stated
-        as unanchored or, when negated, conflicts with an axiom of an intent the
-        ADR declares; negating an option's acceptance or rejection or an element
-        of `Decision outcome` conflicts with a stated driver; and negating a
-        stated consequence conflicts with the outcome); and Layer 3 behavioral
-        changes SHOULD carry tests that fail when the claimed behavior is
-        mutated.
+        as unanchored, states how the ADR reads an axiom whose words admit more
+        than one reading, or, when negated, conflicts with an axiom of an intent
+        the ADR declares; negating an option's acceptance or rejection or an
+        element of `Decision outcome` conflicts with a stated driver; and
+        negating a stated consequence conflicts with the outcome); and a
+        transition that adds a mechanism or changes how one behaves SHOULD carry
+        an exercise that fails when the claimed behavior is mutated: a test
+        where a mechanical executor runs the mechanism, and where a
+        discretionary agent carries it out, a replay, a planted case, or an
+        evaluation whose outcome its ADR or Change record states, or its commit
+        message where it has neither.
     4.  **Necessity (ablation):** Clauses, checks, tests, or comments SHOULD be
         omitted whenever removing them weakens no canonical commitment at its
         rightful layer, opens no unvalidated boundary precondition, stops
         catching no distinct failure class that a commitment covers, and drops
-        no locally non-derivable fact. Defensive machinery or tests in Layer 3
-        whose complexity goes beyond commitments declared in `docs/specs/`, or
-        that introduce new failure classes of their own, SHOULD be reported for
-        simplification or removal. For each requirement about a component that a
-        transition adds to or changes in a specification under `docs/specs/`,
-        review SHOULD verify that it states only what the `Declaration`
-        invariants admit about a component, testing a claimed reliance from
-        outside by asking whether, if the requirement were false, anything
-        outside the component would have a different reason to trust or use its
-        output. Any requirement that instead prescribes what those invariants
-        leave to Layer 3, including how the component reaches or coordinates its
-        own private dependencies, SHOULD be reported for omission or relocation
-        as those invariants direct; where an outside property is stated through
-        a named internal mechanism, review SHOULD report the mechanism and state
-        the property alone (without reporting a boundary requirement merely
-        because it is detailed).
-
-    A **finding** MUST name the commitment it rests on (an axiom under
-    `docs/intent/` or an obligation under `docs/specs/`, or what the transition
-    itself claims) and the case in which the transition fails it. Where the case
-    is an input, state, or event that a mechanism mishandles, the finding MUST
-    also cite where that case originates (an input that a specification
-    declares, or a place in the tree — with concrete evidence that a declared
-    upstream contract or producer emits that shape for open-ended text), how it
-    reaches the mechanism, and who or what outside the mechanism is worse off
-    for it (a crossed external trust boundary or broken caller contract). A
+        no locally non-derivable fact.
+*   **Findings and boundary questions:** A **finding** MUST name the commitment
+    it rests on (an axiom under `docs/intent/` or an obligation under
+    `docs/specs/`, or what the transition itself claims) and the case in which
+    the transition fails it. Where the case is an input, state, or event that a
+    mechanism mishandles, the finding MUST also show that the mechanism can be
+    given that case and who or what outside the mechanism is worse off for it; a
+    case that the tree states the mechanism is not given is not a finding. A
     reviewer who holds that the tree should commit to more than it states (that
     a commitment should cover a case it does not state, or does not say which
     cases it covers) MUST raise a **boundary question** instead of a finding:
     one for each commitment or mechanism, with the case that prompts it, where
     that case could originate, and who or what would be worse off.
-*   **Finding disposition and convergence:** The transition's author MUST
-    resolve every finding and every boundary question emitted by a cold-start
-    pass prior to landing. Every **finding** closes under one of four closed
-    dispositions:
-    1.  **Factually refuted:** The finding is contradicted by actual
-        working-tree or version-control state on disk (citing the refuting path,
-        line range, or repository evidence, with no repository edit).
-    2.  **Justified local `SHOULD` / `SHOULD NOT` departure:** A local default
-        departure is deliberately retained as-is with weighed justification (no
-        repository edit; if explanatory context needs to be recorded on disk,
-        apply Disposition 4).
-    3.  **Out-of-scope pre-existing defect:** A violation already present before
-        the transition that the transition neither enacts, worsens, nor depends
-        on (no repository edit).
-    4.  **In-scope resolution:** Any remaining finding MUST halt landing for
-        principal alignment when it exposes an open value binding or a boundary
-        or modality trade-off; it closes by an in-scope edit applied prior to
-        landing or, when the principal rules that no edit is warranted, without
-        one.
+*   **Closure and convergence:** The transition's author MUST resolve every
+    finding and every boundary question that a pass raises prior to landing. A
+    **finding** closes without an edit when it is factually refuted by
+    working-tree or version-control state, when it is a justified local
+    departure from a `SHOULD` or `SHOULD NOT`, or when it is a pre-existing
+    defect that the transition neither enacts, worsens, nor depends on. Any
+    other finding MUST halt landing for principal alignment when it exposes an
+    open value binding or a boundary or modality trade-off, and closes by an
+    in-scope edit or, when the principal rules that no edit is warranted,
+    without one. A **boundary question** closes without an edit when the tree
+    already states the closed set of cases for that commitment, when it is
+    raised against a pre-existing clause that the transition neither enacts,
+    worsens, nor depends on, or when the principal declines it, and otherwise by
+    editing the tree so it states at its lowest home — in the specification
+    where the commitment is stated, or beside the mechanism in living state for
+    what a transition itself claims — the closed set of cases the commitment
+    covers, and states in the ADR or Change record that the edit lands with why,
+    given where the prompting case could originate and what it would cost, that
+    case is inside or outside the set; an edit that only handles the prompting
+    case does not close it. Stating the set MUST halt landing for principal
+    alignment when it binds an open value or sets or moves a boundary under
+    `docs/specs/`. When a pass raises a second sufficiency finding (or a second
+    finding seeking coverage of another input, state, or failure case) that
+    rests on the same commitment and lands on the same mechanism as a finding
+    that an earlier pass over the same transition raised and an edit closed —
+    unless the tree already states a closed set of cases for that commitment and
+    the new case is a member of it — the author MUST close it as a boundary
+    question on that commitment before editing the mechanism further.
 
-    A **boundary question** closes either without an edit when factually refuted
-    (the tree already states the closed set of cases for that commitment), out
-    of scope (raised against a pre-existing clause the transition neither
-    enacts, worsens, nor depends on), or declined by the principal without a
-    tree edit, or by editing the tree so it states at its lowest home — in the
-    specification where the commitment is stated, or beside the mechanism in
-    living state for what a transition itself claims — the closed set of cases
-    the commitment covers, and states in the ADR or Change record that the edit
-    lands with why, given where the prompting case could originate and what it
-    would cost, that case is inside or outside the set; an edit that only
-    handles the prompting case does not close it. Stating the set MUST halt
-    landing for principal alignment when it binds an open value or sets or moves
-    a boundary under `docs/specs/`. When a pass raises a second sufficiency
-    finding (or a second finding seeking coverage of another input, state, or
-    failure case) that rests on the same commitment and lands on the same
-    mechanism as a finding that an earlier pass over the same transition raised
-    and an edit closed — unless the tree already states a closed set of cases
-    for that commitment and the new case is a member of it — the author MUST
-    close it as a boundary question on that commitment before editing the
-    mechanism further.
-
-    The author MUST report to the principal before landing every closure under
-    Dispositions 1 to 3 and every non-edit boundary-question closure (with its
-    citation or justification and whether an earlier pass over the same
-    transition raised the same item); every set of cases stated to close a
-    boundary question; what each reviewer reported it was given; and how many
-    passes ran and how many findings and boundary questions each raised.
-    Whenever the transition is edited after a pass, including to resolve a
-    conflict when it is rebased, automated checks and cold-start review MUST
-    re-run over the blast radius of those edits; review converges on a pass
-    followed by no edit — whether that pass emitted zero findings and zero
-    boundary questions or closed every finding and boundary question without an
-    edit under the rules above.
-*   **Replay of escaped defects:** A transition that changes Layer 2 so that
-    cold-start review catches a defect that landed despite it SHOULD land only
-    after a cold-start review of the transition that carried the defect —
-    replayed on the tree as it stood before that transition with the changed
-    Layer 2, and any Layer 1 change it lands with, applied, and given neither
-    the candidate ADR nor any description of the defect — reports that defect,
-    and its ADR SHOULD name that transition and state what the replay reported.
-    Where that transition itself wrote text the candidate changes, the changed
-    text is placed beside the tree instead of applied to it, and the replay
-    judges the transition and the tree it produces as if the changed text had
-    been in force.
+    The author MUST report to the principal before landing every closure made
+    without an edit, with its citation or justification and whether an earlier
+    pass over the same transition raised the same item; every set of cases
+    stated to close a boundary question; whatever a pass drew on beyond the
+    repository; and how many passes ran and how many findings and boundary
+    questions each raised. Whenever the transition is edited after a pass,
+    including to resolve a conflict when it is rebased, automated checks and
+    review MUST re-run over the blast radius of those edits; review converges on
+    a pass followed by no edit.
+*   **Replay of escaped defects:** A transition that changes Layer 2 or the
+    review mechanism so that review catches a defect that landed despite it
+    SHOULD land only after a pass over the transition that carried the defect —
+    conducted under the change and given neither its records nor any description
+    of the defect — reports that defect, and its ADR or Change record, or its
+    commit message where it has neither, SHOULD name that transition and state
+    what the replay reported. Where that transition itself wrote text the change
+    alters, the changed text is placed beside the tree, and the replay is
+    conducted, and judges the transition and the tree it produces, as if the
+    changed text had been in force; a replay places no other text beside the
+    tree.
+*   **Review mechanism:** How a pass is started, kept independent, conducted,
+    and answered is realized by the review mechanism, a Layer 3 component rooted
+    at `review/` under the root of the outermost system. It is for carrying out
+    what this section requires, and the contract it meets is this section: a
+    pass conducted, and its findings and boundary questions closed, as the
+    mechanism directs MUST satisfy the rules above.
 
 ## Automated compliance auditing
 
