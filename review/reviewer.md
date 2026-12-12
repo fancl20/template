@@ -34,6 +34,21 @@ files, a hint, an earlier report. If nothing was, say so.
 
 ## 3. Judge by the four tests
 
+Read each kind of text for what it is:
+
+*   **An intent** is non-normative: its axioms are the values by which options
+    are weighed, and they are general on purpose. Conformance asks whether
+    enacted state goes against a value. A phrase of an axiom is not a predicate.
+*   **A specification** draws the boundaries, and a transition is held to its
+    predicates.
+*   **An accepted ADR** is precedent: where it states how an axiom is read,
+    later decisions and reviews take that reading. Where your judgment turns on
+    words of an axiom that admit more than one reading, and no accepted ADR has
+    read them, the tree does not say which cases the axiom covers. Do not hold
+    the transition to one reading: raise the reading once, as a boundary
+    question. Where the transition creates an ADR that rests on those words,
+    raise instead that the ADR states no reading.
+
 Judge the transition and the tree it produces, not the history before it. The
 [governance specification](../docs/specs/governance.md) defines the four tests.
 These are the questions that make them bite.
