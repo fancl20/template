@@ -7,6 +7,9 @@ review establishes. This directory is how one is carried out here.
 *   [reviewer.md](reviewer.md) is for whoever conducts a pass.
 *   [author.md](author.md) is for the author, who starts passes and answers
     them.
+*   `guides/` holds what is particular to one kind of artifact, for reviewer and
+    author alike. [skill.md](guides/skill.md) covers Layer 3 text that an agent
+    carries out.
 
 [TOC]
 
@@ -38,14 +41,14 @@ author knows reads what was meant, not what stands on disk.
 *   The second sentence may be left out.
 *   When the transition changes a file of this directory, the passes it
     undergoes before landing are started, conducted, and answered as the
-    directory stood before it. The author follows this file and `author.md` as
-    they stood, and the request reads "following `review/reviewer.md` as it
-    stood at `<commit>`".
+    directory stood before it. The author follows this file, `author.md` and the
+    guides as they stood, and the request reads "following `review/reviewer.md`
+    as it stood at `<commit>`".
 *   In a replay that places changed text beside the tree, the request names that
-    text in both sentences. Where the text is the reviewer's own, the request
-    reads "following `<text>`" and names no other text to follow; otherwise it
-    adds ", judging as if `<text>` had been in force". Its second sentence ends
-    "outside `<path>` and `<text>`".
+    text in both sentences. Where the text is a changed `reviewer.md`, the
+    request reads "following `<text>`" and names no other text to follow;
+    otherwise it adds ", judging as if `<text>` had been in force". Its second
+    sentence ends "outside `<path>` and `<text>`".
 *   The request says nothing of what to look for or to leave alone, of what an
     earlier pass reported, or of what the principal has decided. What limits a
     review has to stand in the tree.

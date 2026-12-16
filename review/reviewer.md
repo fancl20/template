@@ -27,6 +27,10 @@ files, a hint, an earlier report. If nothing was, say so.
     accepted ADRs that cite that intent, in the system that holds what you are
     judging and in every system that encloses it. The axiom is read as they
     state it.
+*   Where the diff touches a kind of artifact that a guide under `guides/`
+    covers, read that guide. Each says in its first lines what it covers. Where
+    your request has you follow this text as it stood at a commit, read the
+    guides as they stood at that commit.
 *   Take the read set from these, never from a list an author gives you.
 *   You may leave out subsystems the transition does not touch, unrelated
     specifications and historical records, and checks it cannot affect. Say what
