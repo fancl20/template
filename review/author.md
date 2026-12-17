@@ -13,9 +13,9 @@ gate landing, and neither waits on the other.
 
 ## Answer every finding and every boundary question
 
-Nothing a pass raises may be left open when the transition lands. A remark,
-which a guide may have a reviewer make, is not raised: it needs no answer, and
-landing does not wait on it. You may act on one that you hold to be right.
+Nothing a pass raises may be left open when the transition lands. A remark is
+not raised: it needs no answer, and landing does not wait on it. You may act on
+one that you hold to be right.
 
 A **finding** closes in one of these ways:
 

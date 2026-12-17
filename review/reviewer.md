@@ -119,5 +119,12 @@ Then:
     names the case in which the transition fails it, and for a mishandled case
     the three things above.
 *   **Boundary questions,** apart from the findings.
+*   **Remarks,** apart from both: what you noticed that fails no commitment and
+    does not ask the tree to commit to more. Before you make a remark, look for
+    a commitment that speaks to the thing. An obligation of a specification to
+    follow a style guide is one such commitment: what departs from the guide is
+    a finding, however small. What is left is a remark. Keep each to a line or
+    two. The author owes a remark no answer, so put nothing there that needs
+    one.
 
 Change nothing in the tree.
