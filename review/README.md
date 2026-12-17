@@ -39,11 +39,11 @@ author knows reads what was meant, not what stands on disk.
 *   `<range>` names the transition, as in `HEAD~1..HEAD`. `<path>` is the root
     of the outermost system: the directory that holds this one.
 *   The second sentence may be left out.
-*   When the transition changes a file of this directory, the passes it
-    undergoes before landing are started, conducted, and answered as the
-    directory stood before it. The author follows this file, `author.md` and the
-    guides as they stood, and the request reads "following `review/reviewer.md`
-    as it stood at `<commit>`".
+*   When the transition adds, changes, or removes a file of this directory, the
+    passes it undergoes before landing are started, conducted, and answered as
+    the directory stood before it. The author follows this file, `author.md` and
+    the guides as they stood, and the request reads "following
+    `review/reviewer.md` as it stood at `<commit>`".
 *   In a replay that places changed text beside the tree, the request names that
     text in both sentences. Where the text is a changed `reviewer.md`, the
     request reads "following `<text>`" and names no other text to follow;
